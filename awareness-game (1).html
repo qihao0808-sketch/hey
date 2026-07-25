@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>未拆封的自己 · 第五届晋汉省校际佛学会交流营</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Serif+SC:wght@500;600;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF3E3;
+    --cream-2:#F5E9D2;
+    --card:#FFFCF4;
+    --gold:#E8B24B;
+    --gold-deep:#C98A2E;
+    --navy:#2E3A55;
+    --navy-2:#3B4A6B;
+    --coral:#E8735C;
+    --sage:#7FA69C;
+    --brown:#4A3B28;
+    --brown-dim:rgba(74,59,40,0.64);
+    --brown-faint:rgba(74,59,40,0.4);
+    --line:rgba(74,59,40,0.14);
+    --line-strong:rgba(74,59,40,0.26);
+    --font-play:'ZCOOL KuaiLe', sans-serif;
+    --font-serif:'Noto Serif SC', serif;
+    --font-sans:'Noto Sans SC', sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream);
+    color:var(--brown);
+    font-family:var(--font-sans);
+    font-weight:300;
+    line-height:1.8;
+    overflow-x:hidden;
+  }
+  ::selection{ background:var(--gold); color:var(--navy); }
+
+  /* ---------- progress rail ---------- */
+  #rail{
+    position:fixed; left:16px; top:0; bottom:0; width:30px;
+    display:flex; align-items:center; z-index:60; pointer-events:none;
+  }
+  #rail .dots{ display:flex; flex-direction:column; gap:16px; z-index:2; pointer-events:auto; }
+  #rail .dot{
+    width:9px; height:9px; border-radius:50%; background:var(--line-strong);
+    border:none; cursor:pointer; transition:all .5s ease; padding:0;
+  }
+  #rail .dot.lit{ background:var(--gold-deep); box-shadow:0 0 10px 2px rgba(201,138,46,0.5); transform:scale(1.4); }
+  @media (max-width:760px){
+    #rail{ left:0; right:0; top:0; bottom:auto; width:100%; height:4px; background:var(--line); }
+    #rail .dots{ flex-direction:row; width:100%; height:100%; justify-content:space-between; gap:0; }
+    #rail .dot{ flex:1; height:100%; border-radius:0; }
+  }
+  main{ padding-left:60px; }
+  @media (max-width:760px){ main{ padding-left:0; padding-top:4px; } }
+
+  section{
+    min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:90px 22px; position:relative;
+  }
+
+  .eyebrow{ font-size:12.5px; letter-spacing:0.3em; color:var(--gold-deep); font-weight:600; margin-bottom:14px; text-transform:uppercase; }
+  .stage-num{ font-family:var(--font-play); font-size:15px; color:var(--brown-faint); letter-spacing:0.12em; margin-bottom:8px; }
+
+  /* soft dotted-sky background texture, css only */
+  .sky-dots{
+    position:absolute; inset:0; pointer-events:none; opacity:0.5; z-index:0;
+    background-image:
+      radial-gradient(circle, rgba(74,59,40,0.06) 1px, transparent 1.4px);
+    background-size:26px 26px;
+  }
+
+  /* ---------- HERO ---------- */
+  #hero{ background:radial-gradient(ellipse at 50% 15%, rgba(232,178,75,0.18), transparent 55%), var(--cream); }
+  #hero h1{
+    font-family:var(--font-play); font-size:clamp(40px,8vw,68px); font-weight:400;
+    text-align:center; color:var(--navy); line-height:1.3; position:relative; z-index:2;
+  }
+  #hero h1 .accent{ color:var(--coral); }
+  #hero .tagline{
+    font-family:var(--font-play); font-size:clamp(16px,2.4vw,20px); color:var(--gold-deep);
+    text-align:center; margin-top:10px; letter-spacing:0.06em;
+  }
+  #hero p.lead{ max-width:480px; text-align:center; margin-top:22px; font-size:15.5px; color:var(--brown-dim); position:relative; z-index:2; }
+
+  /* mini box illustration, css/svg based */
+  .hero-box{ margin-top:44px; width:130px; height:120px; position:relative; z-index:2; }
+  .hero-box .lid{
+    position:absolute; top:0; left:0; width:100%; height:44px; border-radius:10px 10px 4px 4px;
+    background:linear-gradient(135deg, var(--gold), var(--gold-deep));
+    box-shadow:0 6px 14px rgba(201,138,46,0.35);
+    animation:lidBob 3.2s ease-in-out infinite;
+  }
+  .hero-box .body{
+    position:absolute; bottom:0; left:6px; width:calc(100% - 12px); height:80px; border-radius:6px;
+    background:linear-gradient(160deg, var(--navy-2), var(--navy));
+  }
+  .hero-box .ribbon{ position:absolute; top:0; left:50%; transform:translateX(-50%); width:14px; height:100%; background:var(--coral); opacity:0.85; }
+  @keyframes lidBob{ 0%,100%{ transform:translateY(0) rotate(0deg);} 50%{ transform:translateY(-4px) rotate(-1.5deg);} }
+  @media (prefers-reduced-motion:reduce){ .hero-box .lid{ animation:none; } }
+
+  .btn{
+    appearance:none; border:2px solid var(--navy); background:var(--navy); color:var(--cream);
+    font-family:var(--font-play); font-size:16px; font-weight:400;
+    padding:13px 32px; border-radius:999px; cursor:pointer; letter-spacing:0.03em;
+    transition:all .3s ease; text-decoration:none; display:inline-block;
+  }
+  .btn:hover{ background:transparent; color:var(--navy); }
+  .btn.solid-gold{ background:var(--gold); border-color:var(--gold); color:var(--navy); }
+  .btn.solid-gold:hover{ background:transparent; color:var(--gold-deep); border-color:var(--gold-deep); }
+  .btn.outline{ background:transparent; color:var(--navy); }
+  .btn.outline:hover{ background:var(--navy); color:var(--cream); }
+  .btn.coral{ background:var(--coral); border-color:var(--coral); color:#fff; }
+  .btn.coral:hover{ background:transparent; color:var(--coral); }
+  .btn:disabled{ opacity:0.4; cursor:not-allowed; }
+  .btn:disabled:hover{ background:var(--navy); color:var(--cream); }
+  .btn-row{ display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-top:8px; }
+
+  .scroll-hint{ margin-top:56px; font-size:12px; color:var(--brown-faint); letter-spacing:0.2em; animation:bob 2.4s ease-in-out infinite; position:relative; z-index:2; }
+  @keyframes bob{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(7px);} }
+  @media (prefers-reduced-motion:reduce){ .scroll-hint{ animation:none; } }
+
+  /* ---------- shared panel ---------- */
+  .panel{
+    background:var(--card); border:1px solid var(--line); color:var(--brown); border-radius:22px;
+    max-width:760px; width:100%; padding:42px 38px; box-shadow:0 24px 50px -24px rgba(74,59,40,0.28);
+    position:relative; z-index:2;
+  }
+  h2.title{ font-family:var(--font-play); font-size:clamp(24px,4vw,30px); font-weight:400; text-align:center; color:var(--navy); margin-bottom:10px; }
+  p.sub{ text-align:center; color:var(--brown-dim); max-width:520px; margin:0 auto 30px; font-size:14.5px; }
+
+  /* ---------- 拆盲盒互动 ---------- */
+  .box-interact{ display:flex; flex-direction:column; align-items:center; gap:8px; margin:10px 0 30px; }
+  .box3d{ position:relative; width:170px; height:150px; cursor:pointer; }
+  .box3d .lid{
+    position:absolute; top:0; left:-4px; width:calc(100% + 8px); height:58px; border-radius:12px 12px 4px 4px;
+    background:linear-gradient(135deg, var(--gold), var(--gold-deep));
+    transform-origin: bottom center; transition:transform .7s cubic-bezier(.3,1.4,.5,1), opacity .7s ease;
+    box-shadow:0 8px 16px rgba(201,138,46,0.35); z-index:3;
+  }
+  .box3d.open .lid{ transform:translateY(-70px) rotate(-18deg); opacity:0; }
+  .box3d .ribbon-v{ position:absolute; top:0; left:50%; transform:translateX(-50%); width:16px; height:100%; background:var(--coral); z-index:2; }
+  .box3d .body{
+    position:absolute; bottom:0; left:8px; width:calc(100% - 16px); height:104px; border-radius:8px;
+    background:linear-gradient(165deg, var(--navy-2), var(--navy)); z-index:1;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .box3d .glow{
+    position:absolute; bottom:6px; left:50%; transform:translateX(-50%); width:70%; height:16px;
+    background:radial-gradient(ellipse, rgba(232,178,75,0.5), transparent 70%); opacity:0; transition:opacity .6s ease;
+  }
+  .box3d.open .glow{ opacity:1; }
+  .box3d .hint{ position:absolute; bottom:-30px; left:50%; transform:translateX(-50%); font-size:12.5px; color:var(--brown-faint); white-space:nowrap; }
+  .star-burst{ position:fixed; width:8px; height:8px; pointer-events:none; z-index:99; }
+  .star-burst svg{ width:100%; height:100%; }
+
+  .reveal-card{
+    max-width:520px; width:100%; margin-top:44px; opacity:0; transform:translateY(14px);
+    transition:all .6s ease; pointer-events:none;
+  }
+  .reveal-card.show{ opacity:1; transform:translateY(0); pointer-events:auto; }
+  .reveal-q{ font-family:var(--font-play); font-size:18px; text-align:center; color:var(--navy); margin-bottom:18px; }
+  .chip-grid{ display:flex; flex-wrap:wrap; gap:10px; justify-content:center; }
+  .chip{
+    border:1.5px solid var(--line-strong); background:var(--cream); padding:9px 18px; border-radius:999px;
+    font-size:13.5px; cursor:pointer; color:var(--brown); transition:all .25s ease; font-family:var(--font-sans);
+  }
+  .chip:hover{ border-color:var(--gold-deep); }
+  .chip.picked{ background:var(--navy); border-color:var(--navy); color:var(--cream); }
+  .scenario-echo{
+    margin-top:18px; padding:16px 20px; background:var(--cream-2); border-radius:14px;
+    font-size:14px; color:var(--brown-dim); text-align:center; display:none; border:1px solid var(--line);
+  }
+  .scenario-echo.show{ display:block; }
+
+  .divider{ border:none; border-top:1px dashed var(--line-strong); margin:36px 0; width:100%; max-width:520px; }
+
+  /* ---------- 小知识 tidbit ---------- */
+  .tidbit{
+    max-width:520px; width:100%; margin:8px 0 6px; background:var(--navy); color:var(--cream);
+    border-radius:16px; padding:20px 22px; display:flex; gap:14px; align-items:flex-start;
+  }
+  .tidbit .tb-icon{ font-family:var(--font-play); font-size:22px; color:var(--gold); flex-shrink:0; }
+  .tidbit .tb-text{ font-size:13.5px; line-height:1.85; color:rgba(251,243,227,0.88); }
+  .tidbit .tb-text b{ color:var(--gold); font-weight:600; }
+
+  /* body scan */
+  .scan-wrap{ display:flex; gap:36px; align-items:center; flex-wrap:wrap; justify-content:center; margin-top:8px; }
+  .body-svg{ width:110px; flex-shrink:0; }
+  .hotspot{ fill:var(--coral); opacity:0.5; cursor:pointer; transition:all .3s ease; }
+  .hotspot:hover, .hotspot.active{ opacity:1; }
+  .hotspot.active{ fill:var(--sage); }
+  .scan-right{ flex:1; min-width:220px; }
+  .part-label{ font-family:var(--font-play); font-size:15px; color:var(--gold-deep); margin-bottom:10px; min-height:20px; }
+
+  .qa-block{ margin-top:30px; max-width:520px; width:100%; }
+  .qa-q{ font-family:var(--font-play); font-size:15.5px; margin-bottom:12px; color:var(--navy); text-align:center; }
+
+  .center-actions{ display:flex; justify-content:center; margin-top:32px; position:relative; z-index:2; }
+
+  /* ---------- emotion cards ---------- */
+  #emotion-stage .panel{ max-width:920px; }
+  .card-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(150px,1fr)); gap:16px; margin-top:8px; }
+  .flip-card{ perspective:1000px; height:186px; cursor:pointer; }
+  .flip-inner{ position:relative; width:100%; height:100%; transition:transform .6s cubic-bezier(.4,.2,.2,1); transform-style:preserve-3d; }
+  .flip-card.flipped .flip-inner{ transform:rotateY(180deg); }
+  .flip-face{ position:absolute; inset:0; backface-visibility:hidden; border-radius:16px; padding:16px; display:flex; flex-direction:column; }
+  .flip-front{ background:var(--cream-2); border:1px solid var(--line); align-items:center; justify-content:center; text-align:center; }
+  .flip-front .emoji-name{ font-family:var(--font-play); font-size:19px; color:var(--navy); }
+  .flip-front .tap-hint{ font-size:11px; color:var(--brown-faint); margin-top:10px; letter-spacing:0.08em; }
+  .flip-back{ background:var(--navy); color:var(--cream); transform:rotateY(180deg); justify-content:center; gap:8px; }
+  .flip-back .fb-label{ font-size:10px; letter-spacing:0.12em; color:var(--gold); text-transform:uppercase; }
+  .flip-back .fb-text{ font-size:12px; line-height:1.6; color:rgba(251,243,227,0.85); }
+
+  .quiz-box{ max-width:560px; margin:38px auto 0; }
+  .quiz-title{ font-family:var(--font-play); font-size:17px; text-align:center; color:var(--navy); margin-bottom:16px; }
+  .quiz-options{ display:flex; flex-wrap:wrap; gap:10px; justify-content:center; }
+  .quiz-feedback{
+    margin-top:18px; padding:20px 22px; background:var(--navy); color:var(--cream); border-radius:16px;
+    font-size:14px; line-height:1.9; display:none; font-family:var(--font-serif);
+  }
+  .quiz-feedback.show{ display:block; }
+
+  /* ---------- 结果卡 stage ---------- */
+  #result-stage{ background:linear-gradient(180deg, var(--cream), var(--cream-2)); }
+  .result-card{
+    width:320px; max-width:88vw; aspect-ratio:5/7; border-radius:22px; position:relative;
+    background:linear-gradient(165deg, var(--navy-2), var(--navy));
+    color:var(--cream); padding:28px 24px; overflow:hidden;
+    box-shadow:0 30px 60px -20px rgba(46,58,85,0.5);
+    display:flex; flex-direction:column; z-index:2;
+  }
+  .result-card::before{
+    content:''; position:absolute; inset:0; opacity:0.5; pointer-events:none;
+    background-image: radial-gradient(circle, rgba(232,178,75,0.5) 1px, transparent 1.4px);
+    background-size:20px 20px;
+  }
+  .rc-no{ font-family:var(--font-play); font-size:11px; color:var(--gold); letter-spacing:0.1em; position:relative; z-index:2; }
+  .rc-mascot{ width:82px; height:82px; margin:10px auto 0; position:relative; z-index:2; animation:mascotFloat 3.4s ease-in-out infinite; }
+  .rc-mascot svg{ width:100%; height:100%; overflow:visible; }
+  @keyframes mascotFloat{ 0%,100%{ transform:translateY(0) rotate(-1.5deg);} 50%{ transform:translateY(-6px) rotate(1.5deg);} }
+  @media (prefers-reduced-motion:reduce){ .rc-mascot{ animation:none; } }
+  .rc-mascot-name{ text-align:center; font-family:var(--font-play); font-size:13px; color:var(--gold); margin-top:6px; letter-spacing:0.04em; position:relative; z-index:2; }
+  .rc-title{ font-family:var(--font-play); font-size:20px; color:var(--cream); margin-top:8px; line-height:1.5; position:relative; z-index:2; text-align:center; }
+  .rc-body{ font-family:var(--font-serif); font-size:13px; color:rgba(251,243,227,0.85); line-height:1.85; margin-top:14px; position:relative; z-index:2; flex:1; }
+  .rc-body b{ color:var(--gold); font-weight:600; }
+  .rc-quote{ font-family:var(--font-serif); font-size:13px; color:var(--gold); margin-top:auto; padding-top:14px; border-top:1px solid rgba(251,243,227,0.18); position:relative; z-index:2; }
+  .rc-foot{ font-size:10px; color:rgba(251,243,227,0.55); margin-top:12px; letter-spacing:0.06em; position:relative; z-index:2; }
+  .result-wrap{ display:flex; flex-direction:column; align-items:center; gap:26px; }
+  .result-hint{ text-align:center; font-size:13px; color:var(--brown-faint); max-width:380px; position:relative; z-index:2; }
+
+  /* ---------- 交流营 stage ---------- */
+  #camp-stage{ background:var(--navy); color:var(--cream); }
+  #camp-stage .eyebrow{ color:var(--gold); }
+  #camp-stage h2.dark-title{ font-family:var(--font-serif); font-weight:700; font-size:clamp(24px,4vw,32px); text-align:center; max-width:600px; color:var(--cream); }
+  #camp-stage p.dark-sub{ text-align:center; max-width:520px; margin:16px auto 0; color:rgba(251,243,227,0.7); font-size:15px; font-family:var(--font-serif); }
+
+  .camp-panel{ background:var(--cream); color:var(--brown); border-radius:24px; max-width:820px; width:100%; padding:44px 40px; margin-top:40px; }
+  .purpose-list{ list-style:none; margin-top:6px; }
+  .purpose-list li{ display:flex; gap:12px; padding:12px 0; border-bottom:1px solid var(--line); font-size:14px; color:var(--brown-dim); }
+  .purpose-list li:last-child{ border-bottom:none; }
+  .purpose-list .pnum{ font-family:var(--font-play); color:var(--gold-deep); flex-shrink:0; }
+
+  .info-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:26px; }
+  @media (max-width:520px){ .info-grid{ grid-template-columns:1fr; } }
+  .info-card{ background:var(--cream-2); border:1px solid var(--line); border-radius:14px; padding:16px 18px; }
+  .info-card .k{ display:block; font-size:11px; color:var(--gold-deep); letter-spacing:0.08em; margin-bottom:6px; }
+  .info-card .v{ display:block; font-size:14px; color:var(--brown); }
+
+  .accordion{ margin-top:26px; }
+  .acc-item{ border-bottom:1px solid var(--line); }
+  .acc-head{ width:100%; background:none; border:none; text-align:left; padding:15px 4px; display:flex; justify-content:space-between; align-items:center; cursor:pointer; color:var(--brown); font-family:var(--font-sans); font-size:14.5px; font-weight:500; }
+  .acc-head .plus{ color:var(--gold-deep); font-size:18px; transition:transform .3s ease; }
+  .acc-item.open .plus{ transform:rotate(45deg); }
+  .acc-body{ max-height:0; overflow:hidden; transition:max-height .35s ease; }
+  .acc-item.open .acc-body{ max-height:400px; }
+  .acc-body-inner{ padding:0 4px 16px; font-size:13.5px; color:var(--brown-dim); line-height:1.85; }
+
+  .deadline-strip{ margin-top:24px; text-align:center; padding:14px; background:rgba(232,115,92,0.12); border:1px solid rgba(232,115,92,0.35); border-radius:14px; color:var(--coral); font-size:14px; font-weight:600; }
+
+  .contact-row{ display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:28px; }
+  .contact-card{ flex:1; min-width:150px; background:var(--cream-2); border:1px solid var(--line); border-radius:12px; padding:16px; text-align:center; }
+  .contact-card .clabel{ font-size:11px; color:var(--brown-faint); margin-bottom:6px; }
+  .contact-card a{ color:var(--gold-deep); text-decoration:none; font-size:14px; font-weight:600; }
+  .contact-card a:hover{ text-decoration:underline; }
+
+  .address-box{ margin-top:18px; text-align:center; font-size:12px; color:var(--brown-faint); line-height:1.7; }
+
+  .form-cta{ display:flex; justify-content:center; margin-top:30px; }
+
+  footer.page-foot{ text-align:center; padding:50px 24px 60px; font-size:12px; color:rgba(251,243,227,0.5); background:var(--navy); }
+  footer.page-foot .fname{ color:var(--gold); font-family:var(--font-play); font-size:16px; }
+</style>
+</head>
+<body>
+
+<div id="rail">
+  <div class="dots">
+    <button class="dot lit" data-target="hero"></button>
+    <button class="dot" data-target="box-stage"></button>
+    <button class="dot" data-target="emotion-stage"></button>
+    <button class="dot" data-target="result-stage"></button>
+    <button class="dot" data-target="camp-stage"></button>
+  </div>
+</div>
+
+<main>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="sky-dots"></div>
+    <p class="eyebrow" style="position:relative;z-index:2;">第五届晋汉省校际佛学会交流营 · 出发前的觉察</p>
+    <h1>未拆封的<span class="accent">自己</span></h1>
+    <p class="tagline">选择今日人格</p>
+    <p class="lead">接下来的几分钟，不讲道理，只是陪你拆开今天的自己——看看盒子里，装着什么样的心情。</p>
+    <div class="hero-box">
+      <div class="ribbon"></div>
+      <div class="body"></div>
+      <div class="lid"></div>
+    </div>
+    <div class="btn-row" style="margin-top:40px;">
+      <button class="btn solid-gold" id="startBtn">拆开你的今天 →</button>
+    </div>
+    <div class="scroll-hint">↓ 往下滑</div>
+  </section>
+
+  <!-- STAGE 1: 拆盲盒 + 觉察练习 -->
+  <section id="box-stage">
+    <div class="sky-dots"></div>
+    <div class="stage-num" style="position:relative;z-index:2;">01 · 拆开盲盒</div>
+    <h2 class="title">今天，为你准备了什么？</h2>
+    <p class="sub">点一下盒子，看看今天装着什么。</p>
+
+    <div class="box-interact">
+      <div class="box3d" id="mysteryBox">
+        <div class="ribbon-v"></div>
+        <div class="body"></div>
+        <div class="lid"></div>
+        <div class="glow"></div>
+        <span class="hint" id="boxHint">点击拆开</span>
+      </div>
+    </div>
+
+    <div class="reveal-card" id="scenarioCard">
+      <div class="reveal-q">今天，你被哪一件事影响最多？</div>
+      <div class="chip-grid" id="scenarioChips"></div>
+      <div class="scenario-echo" id="scenarioEcho"></div>
+    </div>
+
+    <div class="tidbit" style="margin-top:44px;">
+      <div class="tb-icon">✦</div>
+      <div class="tb-text">你知道吗？大脑处理情绪的速度，<b>比理性思考快得多</b>——所以很多时候，身体已经先有反应了，脑袋才慢慢意识到发生了什么。这就是为什么"觉察身体"常常比"想清楚"更快找到答案。</div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="panel" style="max-width:560px;">
+      <div class="stage-num" style="text-align:center;">STEP 2 · 身体扫描</div>
+      <p class="sub" style="margin-bottom:26px;">觉察，从身体开始。点一点，此刻哪个部位，感觉不太一样？</p>
+      <div class="scan-wrap">
+        <svg class="body-svg" viewBox="0 0 100 220">
+          <ellipse class="hotspot" data-part="头" cx="50" cy="24" rx="18" ry="20"/>
+          <rect class="hotspot" data-part="肩膀" x="14" y="46" width="72" height="16" rx="8"/>
+          <rect class="hotspot" data-part="胸口" x="30" y="66" width="40" height="34" rx="10"/>
+          <rect class="hotspot" data-part="肚子" x="30" y="104" width="40" height="36" rx="10"/>
+        </svg>
+        <div class="scan-right">
+          <div class="part-label" id="partLabel">先点一个部位……</div>
+          <div class="chip-grid" id="feelChips"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-q">如果此刻的心情是一种天气，会是——</div>
+      <div class="chip-grid" id="weatherChips" style="margin-bottom:26px;"></div>
+      <div class="qa-q">如果此刻的心情是一种颜色，会是——</div>
+      <div class="chip-grid" id="colorChips"></div>
+    </div>
+
+    <p class="sub" style="max-width:480px; margin-top:34px; font-family:var(--font-serif); font-size:15px; color:var(--navy);">觉察，就是不评判地，看看自己此刻正在发生的一切。</p>
+
+    <div class="center-actions">
+      <button class="btn outline" id="toEmotionBtn">下一步 →</button>
+    </div>
+  </section>
+
+  <!-- STAGE 2: 情绪认识 -->
+  <section id="emotion-stage">
+    <div class="sky-dots"></div>
+    <div class="panel">
+      <div class="stage-num" style="text-align:center;">02 · 认识情绪</div>
+      <h2 class="title">情绪是什么？</h2>
+      <p class="sub">情绪没有好坏之分，它更像一个信号，在提醒你一些事。点开卡片看看。</p>
+      <div class="card-grid" id="cardGrid"></div>
+
+      <div class="tidbit" style="max-width:100%; margin-top:32px;">
+        <div class="tb-icon">✦</div>
+        <div class="tb-text">你知道吗？长期忽略自己的情绪，身体有时候会用别的方式"提醒"你——比如睡不好、没胃口、特别容易累。<b>觉察，就是提早接住这些信号</b>，不用等到撑不住才发现。</div>
+      </div>
+
+      <div class="quiz-box">
+        <div class="quiz-title">最近一周，你感受最多的是哪一种？</div>
+        <div class="quiz-options" id="quizOptions"></div>
+        <div class="quiz-feedback" id="quizFeedback"></div>
+      </div>
+
+      <div class="center-actions">
+        <button class="btn coral" id="toResultBtn" disabled>开出你的结果卡 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAGE 2.5: 结果卡 -->
+  <section id="result-stage">
+    <div class="sky-dots"></div>
+    <div class="stage-num" style="position:relative;z-index:2;">03 · 今日心情盲盒</div>
+    <h2 class="title">这是今天拆出来的你</h2>
+    <div class="result-wrap">
+      <div class="result-card" id="resultCard">
+        <div class="rc-no" id="rcNo">NO. 000</div>
+        <div class="rc-mascot" id="rcMascot"></div>
+        <div class="rc-mascot-name" id="rcMascotName"></div>
+        <div class="rc-title">今日心情盲盒</div>
+        <div class="rc-body" id="rcBody">先完成前面的拆盒和情绪问题，这里会为你写一段专属的话。</div>
+        <div class="rc-quote" id="rcQuote">觉察，就是了解自己的开始。</div>
+        <div class="rc-foot">未拆封的自己 · 第五届晋汉省校际佛学会交流营 · 2026.8.29</div>
+      </div>
+      <p class="result-hint">这张卡是这一刻的你，不是标签，也不是结论。想留住它，可以截图，或者点下面保存。</p>
+      <div class="btn-row">
+        <button class="btn outline" id="saveCardBtn">保存这张卡片</button>
+        <button class="btn solid-gold" id="toCampBtn">继续了解交流营 →</button>
+      </div>
+      <p class="result-hint" style="font-size:11.5px;">#未拆封的自己 · #三圣佛堂青年团</p>
+    </div>
+  </section>
+
+  <!-- STAGE 3: 交流营 -->
+  <section id="camp-stage">
+    <div class="eyebrow">邀请</div>
+    <h2 class="dark-title">你已经拆开了一部分的自己。</h2>
+    <p class="dark-sub">如果想继续拆下去、也想和同龄的佛学会伙伴聊聊这些感受，三圣佛堂青年团准备了「未拆封的自己」交流营，陪你走下去。</p>
+
+    <div class="camp-panel">
+      <div style="text-align:center;">
+        <div class="stage-num" style="text-align:center;">主办单位</div>
+        <h3 style="font-family:var(--font-play); font-size:22px; color:var(--navy);">三圣佛堂青年团</h3>
+        <p style="font-family:var(--font-play); font-size:19px; color:var(--gold-deep); margin-top:6px;">第五届晋汉省校际佛学会交流营</p>
+        <p style="font-family:var(--font-serif); font-size:14px; color:var(--brown-dim); margin-top:4px;">未拆封的自己 · 选择今日人格</p>
+      </div>
+
+      <ul class="purpose-list">
+        <li><span class="pnum">01</span><span>通过互动交流，促进学校佛学会之间的联谊。</span></li>
+        <li><span class="pnum">02</span><span>让佛教青年通过接触与了解佛法，运用在日常生活中。</span></li>
+        <li><span class="pnum">03</span><span>通过课程，推动佛学会在各方面的成长。</span></li>
+      </ul>
+
+      <div class="info-grid">
+        <div class="info-card"><span class="k">日期</span><span class="v">2026年8月29日（星期六）</span></div>
+        <div class="info-card"><span class="k">时间</span><span class="v">早上7:00 – 晚上9:30</span></div>
+        <div class="info-card"><span class="k">地点</span><span class="v">三圣佛堂</span></div>
+        <div class="info-card"><span class="k">参加资格</span><span class="v">在校学生（13–20岁）</span></div>
+        <div class="info-card"><span class="k">名额</span><span class="v">100位</span></div>
+        <div class="info-card"><span class="k">报名费</span><span class="v">RM10（含膳食与证书）</span></div>
+      </div>
+
+      <div class="accordion" id="accordion">
+        <div class="acc-item">
+          <button class="acc-head">报名手续 <span class="plus">+</span></button>
+          <div class="acc-body"><div class="acc-body-inner">
+            1. 填妥报名表格（可复印）。<br>
+            2. 填妥报名表格连同报名费，交至「第五届晋汉省校际佛学会交流营筹委会」，地址：Lot 620, Jalan Wan Abdul Rahman, 93300 Kuching, Sarawak（本堂办事处）；或直接填写线上报名表格。
+          </div></div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-head">衣着与携带物品 <span class="plus">+</span></button>
+          <div class="acc-body"><div class="acc-body-inner">
+            衣着：佛学会衣 / 学校运动衣，长裤。<br>
+            携带物品：换洗衣物、包鞋以及文具。
+          </div></div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-head">营规与须知 <span class="plus">+</span></button>
+          <div class="acc-body"><div class="acc-body-inner">
+            1. 筹委会有权拒绝任何不符合资格者及不完整之报名表格。<br>
+            2. 筹委会将不负责参加者的财物损失。<br>
+            3. 报名费一旦交上，将不获退还。<br>
+            4. 参加者不得随意离开营地，也不得迟到早退。<br>
+            5. 本细则若有不尽善之处，筹委会有权增删之。
+          </div></div>
+        </div>
+      </div>
+
+      <div class="deadline-strip">报名截止日期：2026年8月22日（星期六）— 名额有限，报满即止</div>
+
+      <div class="form-cta">
+        <a class="btn solid-gold" href="https://docs.google.com/forms/d/e/1FAIpQLSck534eacyp5p3OHlDD3n7AcGGX40HNnX7s3Kj3cnJvUySn_g/viewform" target="_blank" rel="noopener">前往线上报名表格 →</a>
+      </div>
+
+      <div class="contact-row">
+        <div class="contact-card"><div class="clabel">询问处</div><a href="tel:+6082332377">082-332377</a></div>
+        <div class="contact-card"><div class="clabel">筹委会主席</div><a href="tel:+60189836981">018-9836981</a></div>
+        <div class="contact-card"><div class="clabel">电邮</div><a href="mailto:sstyouth@gmail.com">sstyouth@gmail.com</a></div>
+        <div class="contact-card"><div class="clabel">Facebook</div><a href="https://www.facebook.com/search/top?q=三圣佛堂青年团" target="_blank" rel="noopener">三圣佛堂青年团</a></div>
+        <div class="contact-card"><div class="clabel">Instagram</div><a href="https://instagram.com/sansengtongyouth" target="_blank" rel="noopener">@sansengtongyouth</a></div>
+      </div>
+
+      <div class="address-box">本堂地址：Lot 620, Jalan Wan Abdul Rahman, 93300 Kuching, Sarawak</div>
+    </div>
+
+    <footer class="page-foot">
+      你不需要一个人搞懂这些感受，<span class="fname">来聊聊吧</span>。
+    </footer>
+  </section>
+
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+(function(){
+  // ---------- rail progress ----------
+  const dots = document.querySelectorAll('#rail .dot');
+  const sections = [...dots].map(d => document.getElementById(d.dataset.target));
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const idx = sections.indexOf(e.target);
+        dots.forEach((d,i)=>{ d.classList.toggle('lit', i<=idx); });
+      }
+    });
+  }, {threshold:0.4});
+  sections.forEach(s=> s && io.observe(s));
+  dots.forEach(d=> d.addEventListener('click', ()=>{
+    document.getElementById(d.dataset.target).scrollIntoView({behavior:'smooth'});
+  }));
+
+  document.getElementById('startBtn').addEventListener('click', ()=>{
+    document.getElementById('box-stage').scrollIntoView({behavior:'smooth'});
+  });
+  document.getElementById('toEmotionBtn').addEventListener('click', ()=>{
+    document.getElementById('emotion-stage').scrollIntoView({behavior:'smooth'});
+  });
+  document.getElementById('toCampBtn').addEventListener('click', ()=>{
+    document.getElementById('camp-stage').scrollIntoView({behavior:'smooth'});
+  });
+
+  // ---------- 拆盲盒 ----------
+  const scenarios = {
+    '考试/成绩':'最近是不是有考试、成绩单，或者对自己表现的要求，一直悬在心里？',
+    '朋友/社交':'是不是有一段关系、一个人，或者一群朋友之间的事，让你反复在想？',
+    '家人/家庭':'是不是家里最近有些气氛、对话，或者期待，让你有点喘不过气？',
+    '说不清，就是很多事':'说不清也没关系，有时候就是很多小事堆在一起，压力不一定要有明确的名字。'
+  };
+  let scenarioPick = null;
+
+  const box = document.getElementById('mysteryBox');
+  const boxHint = document.getElementById('boxHint');
+  const scenarioCard = document.getElementById('scenarioCard');
+  const scenarioChips = document.getElementById('scenarioChips');
+  const scenarioEcho = document.getElementById('scenarioEcho');
+
+  Object.keys(scenarios).forEach(key=>{
+    const c = document.createElement('button');
+    c.className = 'chip'; c.textContent = key;
+    c.addEventListener('click', ()=>{
+      scenarioChips.querySelectorAll('.chip').forEach(x=>x.classList.remove('picked'));
+      c.classList.add('picked');
+      scenarioPick = key;
+      scenarioEcho.textContent = scenarios[key];
+      scenarioEcho.classList.add('show');
+    });
+    scenarioChips.appendChild(c);
+  });
+
+  function burstStars(originEl){
+    const rect = originEl.getBoundingClientRect();
+    const cx = rect.left + rect.width/2, cy = rect.top + rect.height/2;
+    for(let i=0;i<10;i++){
+      const s = document.createElement('div');
+      s.className = 'star-burst';
+      s.style.left = cx+'px'; s.style.top = cy+'px';
+      s.innerHTML = '<svg viewBox="0 0 24 24" fill="#E8B24B"><path d="M12 0l2.6 8.4L23 11l-8.4 2.6L12 22l-2.6-8.4L1 11l8.4-2.6z"/></svg>';
+      document.body.appendChild(s);
+      const angle = Math.random()*Math.PI*2;
+      const dist = 60 + Math.random()*70;
+      const dx = Math.cos(angle)*dist, dy = Math.sin(angle)*dist;
+      s.animate([
+        { transform:'translate(0,0) scale(1) rotate(0deg)', opacity:1 },
+        { transform:`translate(${dx}px, ${dy}px) scale(0.2) rotate(180deg)`, opacity:0 }
+      ], { duration: 900 + Math.random()*400, easing:'cubic-bezier(.2,.8,.3,1)' });
+      setTimeout(()=> s.remove(), 1400);
+    }
+  }
+
+  box.addEventListener('click', ()=>{
+    if(box.classList.contains('open')) return;
+    box.classList.add('open');
+    boxHint.textContent = '已拆开 ✦';
+    burstStars(box);
+    setTimeout(()=>{ scenarioCard.classList.add('show'); }, 300);
+  });
+
+  // ---------- body scan ----------
+  const feelWords = {
+    '头':['清醒','混乱','沉重','放空'],
+    '胸口':['紧','闷','轻松','温暖'],
+    '肩膀':['紧绷','酸','放松','沉'],
+    '肚子':['打结','空','平静','翻腾']
+  };
+  const hotspots = document.querySelectorAll('.hotspot');
+  const partLabel = document.getElementById('partLabel');
+  const feelChips = document.getElementById('feelChips');
+  let scanPick = null;
+
+  hotspots.forEach(h=>{
+    h.addEventListener('click', ()=>{
+      hotspots.forEach(x=>x.classList.remove('active'));
+      h.classList.add('active');
+      const part = h.dataset.part;
+      partLabel.textContent = `${part}，现在感觉像是……`;
+      feelChips.innerHTML = '';
+      feelWords[part].forEach(w=>{
+        const b = document.createElement('button');
+        b.className = 'chip'; b.textContent = w;
+        b.addEventListener('click', ()=>{
+          feelChips.querySelectorAll('.chip').forEach(c=>c.classList.remove('picked'));
+          b.classList.add('picked');
+          scanPick = {part, word:w};
+        });
+        feelChips.appendChild(b);
+      });
+    });
+  });
+
+  // ---------- weather / color chips ----------
+  const weathers = ['晴天','阴天','小雨','暴风雨','雾里看不清'];
+  const colors = ['红','蓝','灰','黄','黑'];
+  let weatherPick = null;
+  let colorPick = null;
+  const weatherEl = document.getElementById('weatherChips');
+  weathers.forEach(w=>{
+    const c = document.createElement('button');
+    c.className='chip'; c.textContent=w;
+    c.addEventListener('click', ()=>{ weatherEl.querySelectorAll('.chip').forEach(x=>x.classList.remove('selected','picked')); c.classList.add('picked'); weatherPick = w; });
+    weatherEl.appendChild(c);
+  });
+  const colorEl = document.getElementById('colorChips');
+  colors.forEach(col=>{
+    const c = document.createElement('button');
+    c.className='chip'; c.textContent=col;
+    c.addEventListener('click', ()=>{ colorEl.querySelectorAll('.chip').forEach(x=>x.classList.remove('picked')); c.classList.add('picked'); colorPick = col; });
+    colorEl.appendChild(c);
+  });
+
+  // ---------- emotion cards ----------
+  const emotions = [
+    {name:'焦虑', body:'胸口发紧、心跳变快、坐立不安', signal:'可能在提醒你：有些事还没准备好，或是你很在意结果。', echo:'很多人在乎一件事的时候，都会这样。你不是特例。'},
+    {name:'愤怒', body:'拳头握紧、太阳穴发热、呼吸变短', signal:'可能在说：我的某个界限被越过了。', echo:'愤怒不是坏脾气，它常常是在保护你。'},
+    {name:'委屈', body:'鼻子发酸、喉咙哽住、想哭又忍着', signal:'可能在说：我做的努力没有被看见。', echo:'说不出口没关系，能感觉到，已经是第一步。'},
+    {name:'麻木', body:'感觉不到什么、提不起劲、像隔着一层雾', signal:'可能是太累了，身体在帮你按下暂停键。', echo:'麻木有时候不是不在乎，是撑太久了。'},
+    {name:'开心', body:'肩膀放松、嘴角上扬、呼吸变轻', signal:'在告诉你：这件事、这个人，值得靠近。', echo:'记住这种感觉，它值得被多留一会儿。'}
+  ];
+  const cardGrid = document.getElementById('cardGrid');
+  emotions.forEach(em=>{
+    const card = document.createElement('div');
+    card.className = 'flip-card';
+    card.innerHTML = `
+      <div class="flip-inner">
+        <div class="flip-face flip-front">
+          <div class="emoji-name">${em.name}</div>
+          <div class="tap-hint">点击查看</div>
+        </div>
+        <div class="flip-face flip-back">
+          <div class="fb-label">身体反应</div>
+          <div class="fb-text">${em.body}</div>
+          <div class="fb-label" style="margin-top:6px;">它想说</div>
+          <div class="fb-text">${em.signal}</div>
+        </div>
+      </div>`;
+    card.addEventListener('click', ()=> card.classList.toggle('flipped'));
+    cardGrid.appendChild(card);
+  });
+
+  // ---------- quiz ----------
+  const quizOptions = document.getElementById('quizOptions');
+  const quizFeedback = document.getElementById('quizFeedback');
+  const toResultBtn = document.getElementById('toResultBtn');
+  let emotionPick = null;
+
+  emotions.forEach(em=>{
+    const b = document.createElement('button');
+    b.className = 'chip'; b.textContent = em.name;
+    b.addEventListener('click', ()=>{
+      quizOptions.querySelectorAll('.chip').forEach(c=>c.classList.remove('picked'));
+      b.classList.add('picked');
+      emotionPick = em;
+      quizFeedback.innerHTML = `<b style="color:var(--gold)">${em.name}</b>——${em.echo}<br><br>情绪没有对错，压抑或忽视它，不代表它就会消失。学会觉察它，是更了解自己的开始。`;
+      quizFeedback.classList.add('show');
+      toResultBtn.disabled = false;
+    });
+    quizOptions.appendChild(b);
+  });
+
+  // ---------- 结果卡吉祥物：六种盲盒动物人格 ----------
+  const FOOT = `<ellipse cx="34" cy="86" rx="7" ry="4" fill="rgba(46,58,85,0.22)"/><ellipse cx="66" cy="86" rx="7" ry="4" fill="rgba(46,58,85,0.22)"/>`;
+  const HOOK = `<line x1="50" y1="2" x2="50" y2="-12" stroke="#2E3A55" stroke-width="2.2" stroke-linecap="round"/><circle cx="50" cy="-12" r="3.6" fill="#2E3A55"/>`;
+
+  const animalData = {
+    bear: {
+      label: '平静的小熊 🐻',
+      comfort: '累的时候，允许自己什么都不做，安静地待一会儿也没关系。',
+      svg: `<svg viewBox="0 0 100 100">
+        ${FOOT}${HOOK}
+        <circle cx="22" cy="26" r="13" fill="#C89B6E"/><circle cx="78" cy="26" r="13" fill="#C89B6E"/>
+        <circle cx="22" cy="26" r="6" fill="#F3E9D2"/><circle cx="78" cy="26" r="6" fill="#F3E9D2"/>
+        <ellipse cx="50" cy="56" rx="38" ry="34" fill="#C89B6E"/>
+        <ellipse cx="50" cy="66" rx="18" ry="14" fill="#F3E9D2"/>
+        <ellipse cx="50" cy="64" rx="4.5" ry="3.5" fill="#2E3A55"/>
+        <path d="M36 50 q3 4 0 7" stroke="#2E3A55" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <path d="M64 50 q-3 4 0 7" stroke="#2E3A55" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <path d="M42 72 q8 5 16 0" stroke="#2E3A55" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </svg>`
+    },
+    penguin: {
+      label: '委屈的小企鹅 🐧',
+      comfort: '如果心里有委屈，不必急着咽下去，说出来，也是一种勇敢。',
+      svg: `<svg viewBox="0 0 100 100">
+        ${FOOT}${HOOK}
+        <ellipse cx="27" cy="58" rx="8" ry="16" fill="#2E3A55" transform="rotate(-16 27 58)"/>
+        <ellipse cx="73" cy="58" rx="8" ry="16" fill="#2E3A55" transform="rotate(16 73 58)"/>
+        <ellipse cx="50" cy="58" rx="30" ry="38" fill="#2E3A55"/>
+        <ellipse cx="50" cy="63" rx="17" ry="26" fill="#F3E9D2"/>
+        <path d="M44 55 L56 55 L50 63 Z" fill="#E8735C"/>
+        <circle cx="34" cy="59" r="4" fill="#E8735C" opacity="0.35"/><circle cx="66" cy="59" r="4" fill="#E8735C" opacity="0.35"/>
+        <path d="M38 48 q4 -2 8 0.5" stroke="#2E3A55" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        <path d="M54 48.5 q4 -2 8 0" stroke="#2E3A55" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        <circle cx="42" cy="50" r="3" fill="#2E3A55"/><circle cx="58" cy="50" r="3" fill="#2E3A55"/>
+      </svg>`
+    },
+    sheep: {
+      label: '探险的小羊 🐑',
+      comfort: '不确定也没关系，愿意去看看、去尝试，本身就很了不起。',
+      svg: `<svg viewBox="0 0 100 100">
+        ${FOOT}${HOOK}
+        <circle cx="20" cy="44" r="14" fill="#F3E9D2"/><circle cx="30" cy="26" r="15" fill="#F3E9D2"/>
+        <circle cx="50" cy="20" r="16" fill="#F3E9D2"/><circle cx="70" cy="26" r="15" fill="#F3E9D2"/>
+        <circle cx="80" cy="44" r="14" fill="#F3E9D2"/><circle cx="50" cy="50" r="30" fill="#F3E9D2"/>
+        <ellipse cx="30" cy="56" rx="6" ry="10" fill="#E0B98A" transform="rotate(-20 30 56)"/>
+        <ellipse cx="70" cy="56" rx="6" ry="10" fill="#E0B98A" transform="rotate(20 70 56)"/>
+        <ellipse cx="50" cy="62" rx="20" ry="17" fill="#E0B98A"/>
+        <circle cx="42" cy="62" r="4.2" fill="#2E3A55"/><circle cx="58" cy="62" r="4.2" fill="#2E3A55"/>
+        <circle cx="43.3" cy="60.3" r="1.3" fill="#fff"/><circle cx="59.3" cy="60.3" r="1.3" fill="#fff"/>
+        <path d="M45 72 q5 4 10 0" stroke="#2E3A55" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </svg>`
+    },
+    wolf: {
+      label: '暴躁的小狼 🐺',
+      comfort: '生气不是坏事，它只是在提醒你——有些界限，值得被认真对待。',
+      svg: `<svg viewBox="0 0 100 100">
+        ${FOOT}${HOOK}
+        <path d="M18 38 L30 12 L38 36 Z" fill="#7C8AA3"/><path d="M82 38 L70 12 L62 36 Z" fill="#7C8AA3"/>
+        <path d="M22 34 L30 18 L34 34 Z" fill="#3B4A6B"/><path d="M78 34 L70 18 L66 34 Z" fill="#3B4A6B"/>
+        <ellipse cx="50" cy="58" rx="34" ry="32" fill="#7C8AA3"/>
+        <ellipse cx="50" cy="68" rx="16" ry="12" fill="#C7CEDB"/>
+        <path d="M26 44 l14 8" stroke="#2E3A55" stroke-width="3" stroke-linecap="round"/>
+        <path d="M74 44 l-14 8" stroke="#2E3A55" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="36" cy="56" rx="4.5" ry="5.5" fill="#2E3A55"/><ellipse cx="64" cy="56" rx="4.5" ry="5.5" fill="#2E3A55"/>
+        <path d="M50 66 L46 72 L54 72 Z" fill="#2E3A55"/>
+        <path d="M40 76 q10 8 20 0" stroke="#E8735C" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      </svg>`
+    },
+    rabbit: {
+      label: '温柔的小兔 🐰',
+      comfort: '你已经很努力了，今天，也让别人温柔地对待你一次。',
+      svg: `<svg viewBox="0 0 100 100">
+        ${FOOT}${HOOK}
+        <ellipse cx="34" cy="22" rx="10" ry="26" fill="#F6DCE0" transform="rotate(-8 34 22)"/>
+        <ellipse cx="66" cy="22" rx="10" ry="26" fill="#F6DCE0" transform="rotate(8 66 22)"/>
+        <ellipse cx="34" cy="24" rx="5" ry="18" fill="#E8A6B4" transform="rotate(-8 34 24)"/>
+        <ellipse cx="66" cy="24" rx="5" ry="18" fill="#E8A6B4" transform="rotate(8 66 24)"/>
+        <ellipse cx="50" cy="62" rx="32" ry="30" fill="#F6DCE0"/>
+        <path d="M34 56 q4 -5 8 0" stroke="#2E3A55" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <path d="M58 56 q4 -5 8 0" stroke="#2E3A55" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <path d="M48 64 q2 2 4 0" stroke="#E8A6B4" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M42 72 q8 6 16 0" stroke="#2E3A55" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </svg>`
+    },
+    monkey: {
+      label: '活泼的小猴 🐵',
+      comfort: '开心的时候就好好笑出来吧，这份快乐，值得被大声分享。',
+      svg: `<svg viewBox="0 0 100 100">
+        ${FOOT}${HOOK}
+        <circle cx="18" cy="50" r="12" fill="#A97C50"/><circle cx="82" cy="50" r="12" fill="#A97C50"/>
+        <circle cx="18" cy="50" r="6" fill="#F3E0C4"/><circle cx="82" cy="50" r="6" fill="#F3E0C4"/>
+        <ellipse cx="50" cy="56" rx="34" ry="32" fill="#A97C50"/>
+        <ellipse cx="50" cy="64" rx="20" ry="18" fill="#F3E0C4"/>
+        <circle cx="40" cy="56" r="4" fill="#2E3A55"/><circle cx="60" cy="56" r="4" fill="#2E3A55"/>
+        <path d="M32 42 q6 -6 12 -2" stroke="#2E3A55" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M56 40 q6 -4 12 2" stroke="#2E3A55" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M38 70 q12 12 24 0" stroke="#2E3A55" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      </svg>`
+    }
+  };
+
+  // 根据前面所有答题结果，加权匹配最贴近的动物（不是纯随机）
+  function matchAnimal(){
+    const score = { bear:0, penguin:0, sheep:0, wolf:0, rabbit:0, monkey:0 };
+
+    // 情绪测验：主要依据
+    if(emotionPick){
+      const byEmotion = {
+        '焦虑': { rabbit:3, sheep:1 },
+        '愤怒': { wolf:3 },
+        '委屈': { penguin:3 },
+        '麻木': { bear:3 },
+        '开心': { monkey:3, sheep:1 }
+      };
+      const add = byEmotion[emotionPick.name] || {};
+      Object.keys(add).forEach(k=> score[k] += add[k]);
+    }
+
+    // 身体扫描的感觉词：细腻调整
+    if(scanPick){
+      const byWord = {
+        '清醒':{sheep:1,monkey:1}, '混乱':{wolf:1}, '沉重':{bear:1,penguin:1}, '放空':{bear:1},
+        '紧':{wolf:1}, '闷':{penguin:1}, '轻松':{monkey:1,rabbit:1}, '温暖':{rabbit:2},
+        '紧绷':{wolf:1}, '酸':{penguin:1}, '放松':{bear:1,rabbit:1}, '沉':{penguin:1},
+        '打结':{penguin:1}, '空':{bear:1}, '平静':{bear:2}, '翻腾':{wolf:1}
+      };
+      const add = byWord[scanPick.word] || {};
+      Object.keys(add).forEach(k=> score[k] += add[k]);
+    }
+
+    // 心情天气
+    if(weatherPick){
+      const byWeather = {
+        '晴天':{monkey:1,sheep:1}, '阴天':{penguin:1}, '小雨':{rabbit:1,penguin:1},
+        '暴风雨':{wolf:2}, '雾里看不清':{bear:1,sheep:1}
+      };
+      const add = byWeather[weatherPick] || {};
+      Object.keys(add).forEach(k=> score[k] += add[k]);
+    }
+
+    // 心情颜色
+    if(colorPick){
+      const byColor = {
+        '红':{wolf:1}, '蓝':{bear:1,rabbit:1}, '灰':{penguin:1,bear:1}, '黄':{monkey:1,sheep:1}, '黑':{wolf:1,penguin:1}
+      };
+      const add = byColor[colorPick] || {};
+      Object.keys(add).forEach(k=> score[k] += add[k]);
+    }
+
+    // 今天被什么事影响最多
+    if(scenarioPick){
+      const byScenario = {
+        '考试/成绩':{wolf:1}, '朋友/社交':{penguin:1}, '家人/家庭':{rabbit:1}, '说不清，就是很多事':{sheep:2}
+      };
+      const add = byScenario[scenarioPick] || {};
+      Object.keys(add).forEach(k=> score[k] += add[k]);
+    }
+
+    let best = 'bear', bestScore = -1;
+    Object.keys(score).forEach(k=>{
+      if(score[k] > bestScore){ best = k; bestScore = score[k]; }
+    });
+    return best;
+  }
+
+  function renderAnimal(key){
+    const el = document.getElementById('rcMascot');
+    const nameEl = document.getElementById('rcMascotName');
+    const d = animalData[key] || animalData.bear;
+    el.innerHTML = d.svg;
+    nameEl.textContent = `我是${d.label}`;
+  }
+  renderAnimal('bear');
+
+  // ---------- 结果卡 ----------
+  toResultBtn.addEventListener('click', ()=>{
+    document.getElementById('result-stage').scrollIntoView({behavior:'smooth'});
+    const rcNo = document.getElementById('rcNo');
+    const rcBody = document.getElementById('rcBody');
+    const rcQuote = document.getElementById('rcQuote');
+    const num = String(Math.floor(Math.random()*899)+100);
+    rcNo.textContent = 'NO. ' + num;
+
+    const scenarioText = scenarioPick ? `被「<b>${scenarioPick}</b>」影响最多` : '带着说不清的心情';
+    const bodyText = scanPick ? `，身体在<b>${scanPick.part}</b>那里有一点<b>${scanPick.word}</b>` : '';
+    const emoText = emotionPick ? `，心里藏着一点<b>${emotionPick.name}</b>` : '';
+    rcBody.innerHTML = `今天的你，${scenarioText}${bodyText}${emoText}。`;
+
+    const animalKey = matchAnimal();
+    renderAnimal(animalKey);
+    const d = animalData[animalKey];
+    rcQuote.textContent = d ? `${d.label}想对你说：${d.comfort}` : '觉察，就是了解自己的开始。';
+  });
+
+  // ---------- 保存结果卡 ----------
+  document.getElementById('saveCardBtn').addEventListener('click', ()=>{
+    const card = document.getElementById('resultCard');
+    html2canvas(card, {backgroundColor:null, scale:2}).then(canvas=>{
+      const link = document.createElement('a');
+      link.download = '未拆封的自己-结果卡.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }).catch(()=>{ alert('保存失败，你也可以直接截图这张卡片～'); });
+  });
+
+  // ---------- accordion ----------
+  document.querySelectorAll('.acc-item').forEach(item=>{
+    item.querySelector('.acc-head').addEventListener('click', ()=> item.classList.toggle('open'));
+  });
+})();
+</script>
+</body>
+</html>
